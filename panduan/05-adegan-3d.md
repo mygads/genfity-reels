@@ -59,6 +59,8 @@ Selera terbaru selalu ada di `docs/koreksi-user.md`. Yang sudah pasti:
 - **Benda menempel di tempatnya.** Yang dipegang ikut posisi tangan, yang berenang ada di dalam air. Cek dari dekat.
 - **Satu kejadian, satu gerak jelas.** Ada ancang-ancang, gerak, lalu berhenti sebentar.
 - **Tiap video dunianya beda**: bahan, warna, bentuk tokoh, cara bercerita. Bukan cuma ganti lokasi.
+- **Tiap video juga punya cara ambil gambar sendiri** (permintaan user 28 Des 2026). Sebelum menulis adegan, isi 5 baris ini dan pastikan beda dari 2 video terakhir di tabel Rotasi `docs/bank-pola.md`: dunia, skala (raksasa, miniatur, seukuran orang), cara kamera, cara tokoh bergerak, warna dan cahaya. Yang sudah terpakai: 17c = gang sore, kamera lurus; 12b = meja peta, miniatur dan orang sungguhan, kamera ganti sudut tiap adegan.
+- **Ekspresi terbaca**: wajah tokoh menghadap kamera minimal sekali per adegan, tangan tidak menutupi mulut, dan ekspresi berubah saat ceritanya berubah.
 - **Detail tetap tinggi**: benda kecil di latar hidup, bahan terlihat nyata.
 - Judul mulai dari y 288 ke bawah. Teks bawah di y 1452. Kanvas 1080 x 1920.
 - Tidak boleh `Math.random()` atau menyimpan keadaan antar gambar. Pakai `rnd` atau hitung dari `t`.
