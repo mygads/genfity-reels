@@ -40,6 +40,8 @@ Hasilnya di `reels/08-stiker-hantu/out/cek.jpg`.
 | Home server | Naskah, suara, referensi. Render akhir kalau ada kartu grafis |
 | VPS tanpa kartu grafis, atau agen cloud | Naskah, caption, riset, bedah referensi, menulis kode adegan, cek beberapa gambar. Render penuh sangat lambat |
 
+Hasil uji tanpa kartu grafis: sekitar **17 detik per gambar**, jadi video 90 detik butuh belasan jam. Cukup untuk mengecek beberapa gambar, bukan render akhir.
+
 Tanpa kartu grafis, tambahkan `GPU=cpu` di depan perintah: `GPU=cpu node tools/reel.mjs cek <nama> 3,10`. Di dalam Docker tambahkan juga `TANPA_SANDBOX=1`. Chrome di tempat lain: `CHROME=/path/ke/chrome`. Linux dengan kartu grafis memakai `GPU=gl-egl` (bawaan); kalau gagal coba `GPU=vulkan`.
 
 Yang sudah dicoba sampai jadi: Windows 11 dengan Chrome. Mac dan Linux belum pernah dicoba render penuh, jadi mulai dari `cek`.

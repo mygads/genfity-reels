@@ -46,7 +46,8 @@ async function kirim(C,cek){let n=0;const kecil=(a,b)=>fs.statSync(a).size-fs.st
     if(c&&s?.etag===c.etag&&s.sha===h)return;if(cek){n++;console.log((c?'berubah di sini: ':'baru di sini: ')+p);return}
     if(c&&s?.etag!==c.etag){const d=await unduh(p);if(sha(d.b)===h){S[p]={...S[p],etag:d.etag||c.etag,sha:h};return}galat++;console.log(`TAHAN ${p}: di cloud ada versi lebih baru. Jalankan "ambil" dulu.`);return}
     const b=fs.readFileSync(p);await buatFolder(p);const r=await unggah(p,b,c?{'If-Match':`"${c.etag}"`}:{'If-None-Match':'*'});
-    if(r.status===412){galat++;console.log(`TAHAN ${p}: baru saja diubah mesin lain. Jalankan "sinkron" lagi.`);return}if(!r.ok)throw Error(`${p}: ${r.status}`);
+    if(r.status===412){const d=await unduh(p).catch(()=>0);if(d&&sha(d.b)===h){S[p]={...S[p],etag:d.etag,sha:h};n++;console.log('kirim '+p);return} // percobaan pertama ternyata sudah masuk
+     galat++;console.log(`TAHAN ${p}: baru saja diubah mesin lain. Jalankan "sinkron" lagi.`);return}if(!r.ok)throw Error(`${p}: ${r.status}`);
     const v=await http(url(p),{method:'PROPFIND',headers:{Depth:'0'}}),t=await v.text(),z=+(t.match(/getcontentlength>(\d+)/)?.[1]||-1);if(z!==b.length)throw Error(`${p}: ukuran di cloud ${z}, seharusnya ${b.length}`);
     S[p]={l:S[p].l,etag:bersih(t.match(/<d:getetag>(.*?)</)?.[1]),sha:h};n++;console.log('kirim '+p);if(n%20===0)simpan()}catch(e){galat++;console.log('GAGAL '+e.message)}});
   if(!cek&&!awalan.length)await salinan();simpan();console.log(`${cek?'Perlu dikirim':'Dikirim'}: ${n} file`)}
@@ -65,7 +66,7 @@ else if(cmd==='referensi'){const file=A.length?A:(fs.existsSync('referensi-masuk
    const slug=path.basename(f).replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'video',n=fs.existsSync('inspirasi/'+slug)?`${slug}-${h.slice(0,6)}`:slug,d='inspirasi/'+n,v=`${d}/video${path.extname(f).toLowerCase().replace('.mkv','.mp4')}`;
    fs.mkdirSync(d,{recursive:true});if(/\.mkv$/i.test(f))spawnSync('ffmpeg',['-y','-v','error','-i',f,'-c','copy',v]);else fs.copyFileSync(f,v);
    const k=spawnSync('uv',['run','-q','--python','3.12','--with','faster-whisper','--with','numpy','python','tools/inspirasi.py',v,n],{stdio:'inherit',env:{...process.env,PYTHONIOENCODING:'utf-8',HF_HUB_DISABLE_PROGRESS_BARS:'1'}});if(k.status){galat++;console.log('GAGAL membedah '+f);continue}
-   if(v.endsWith('.mp4')&&/\.mkv$/i.test(f)){}const j=JSON.parse(fs.readFileSync(d+'/data.json','utf8'));j.sha=h;j.sumber=path.basename(f);fs.writeFileSync(d+'/data.json',JSON.stringify(j,null,1));
+   const j=JSON.parse(fs.readFileSync(d+'/data.json','utf8'));j.sha=h;j.sumber=path.basename(f);fs.writeFileSync(d+'/data.json',JSON.stringify(j,null,1));
    fs.writeFileSync(d+'/catatan.md',`# ${n}\n\nDitambahkan: ${new Date().toISOString().slice(0,10)}\nSumber: ${dari||'-'}\nKata user: ${catatan||'-'}\nPelajaran:\n\n## Bedah\n\n- Yang bikin berhenti scroll di 3 detik pertama:\n- Yang bikin orang nunggu:\n- Cara tiap bagian disambung:\n- Kamera (diam, meluncur, berapa potongan):\n- Warna, dunia, bentuk tokoh:\n- Musik dan bunyi:\n- Yang TIDAK cocok untuk Genfity:\n`);punya.set(h,n);baru.push(d)}
   daftarReferensi();awalan.length=0;awalan.push('inspirasi');await ambil();daftarReferensi();await kirim(await daftarCloud());
   if(baru.length)console.log('\nLihat lembar.jpg dan hook.jpg, isi catatan.md (baris "Pelajaran:" wajib), lalu jalankan: node tools/awan.mjs referensi\n'+baru.join('\n'))}
