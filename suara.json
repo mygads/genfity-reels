@@ -1,0 +1,20 @@
+{
+ "mesin": "turbo",
+ "edge": { "voice": "en-US-BrianMultilingualNeural" },
+ "turbo": { "model": "eleven_v4_turbo", "voice": "9FTRiYGus1Go14CGxTDt", "nama": "Fikry - Soft Indonesian" },
+ "v4": { "model": "eleven_v4", "voice": "9FTRiYGus1Go14CGxTDt", "nama": "Fikry - Soft Indonesian" },
+ "infron": { "model": "elevenlabs/eleven-v4/text-to-audio", "voice": "9FTRiYGus1Go14CGxTDt", "nama": "Fikry - Soft Indonesian", "stability": 0.4, "similarity_boost": 0.75 },
+ "infron-turbo": {"model": "elevenlabs/eleven-v4-turbo/text-to-audio", "voice": "9FTRiYGus1Go14CGxTDt", "nama": "Fikry - Soft Indonesian", "stability": 0.4, "similarity_boost": 0.75},
+ "gemini": { "model": "gemini-3.8-flash-tts", "voice": "id-id-assistant-1", "nama": "Digital Assistant 1, Jakarta Gaul", "style": "warm, playful, lively storyteller, speaking rapidly" },
+ "fish": { "model": "fish-audio/s3-pro:free", "voice": "638b0a8a4cda4c0ab4168b532f15d2f5", "nama": "Pria Indonesia, gaya iklan" },
+ "eleven": {
+  "lewat": "openrouter",
+  "voice_id": "9FTRiYGus1Go14CGxTDt",
+  "nama": "Fikry - Soft Indonesian",
+  "model": "eleven_v4_turbo",
+  "stability": 0.4,
+  "similarity_boost": 0.75,
+  "tempo": 1.0,
+  "lafal": { "Genfity": "Jenfiti", "QR": "kiu-ar", "HP": "ha-pe", "scan": "sken", "QRIS": "kris", "SOP": "es-o-pe" }
+ }
+}

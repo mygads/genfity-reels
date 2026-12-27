@@ -1,0 +1,16 @@
+// Bayangan sela (ambient occlusion) sederhana: gambar normal+kedalaman setengah ukuran, 18 contoh melingkar, diratakan 4x4 yang sadar kedalaman.
+import * as THREE from 'three';
+import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
+const vs='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+export class AoPass extends Pass{constructor(S,cam,w,h){super();this.S=S;this.cam=cam;const o={minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter};this.nt=new THREE.WebGLRenderTarget(w,h,{...o,type:THREE.HalfFloatType});this.nt.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);this.at=new THREE.WebGLRenderTarget(w,h,o);this.nm=new THREE.MeshNormalMaterial({side:2});this.needsSwap=true;this.tembus=[];
+ const U={tN:{value:this.nt.texture},tD:{value:this.nt.depthTexture},pi:{value:new THREE.Matrix4()},pr:{value:new THREE.Matrix4()},r:{value:.5},kuat:{value:1.25}};
+ this.a=new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,depthTest:false,fragmentShader:`varying vec2 u;uniform sampler2D tN,tD;uniform mat4 pi,pr;uniform float r,kuat;
+ vec3 vp(vec2 q){vec4 p=pi*vec4(q*2.-1.,texture2D(tD,q).x*2.-1.,1.);return p.xyz/p.w;}
+ void main(){float d=texture2D(tD,u).x;if(d>=.99999){gl_FragColor=vec4(1.);return;}vec3 p=vp(u),n=normalize(texture2D(tN,u).xyz*2.-1.);vec2 g=mod(floor(gl_FragCoord.xy),4.);float rot=(g.x*4.+g.y)/16.*6.2832;float R=r*pr[1][1]/(-p.z)*.5;R=min(R,.16);float s=0.;
+ for(int i=0;i<18;i++){float f=(float(i)+.5)/18.,a=float(i)*2.39996+rot;vec2 q=u+vec2(cos(a)*pr[0][0]/pr[1][1],sin(a))*R*sqrt(f);if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)continue;vec3 v=vp(q)-p;float l=length(v);s+=max(0.,dot(n,v)/(l+.001)-.12)*smoothstep(r*1.7,r*.35,l);}
+ gl_FragColor=vec4(vec3(clamp(1.-s/18.*2.1*kuat,0.,1.)),1.);}`});
+ this.b=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tA:{value:this.at.texture},tD:{value:this.nt.depthTexture},px:{value:new THREE.Vector2(1/w,1/h)},kn:{value:new THREE.Vector2()}},vertexShader:vs,depthTest:false,fragmentShader:`varying vec2 u;uniform sampler2D tC,tA,tD;uniform vec2 px,kn;float z(vec2 q){float d=texture2D(tD,q).x*2.-1.;return 2.*kn.x*kn.y/(kn.y+kn.x-d*(kn.y-kn.x));}
+ void main(){float c=z(u),s=0.,w=0.;for(int i=-2;i<2;i++)for(int j=-2;j<2;j++){vec2 q=u+(vec2(float(i),float(j))+.5)*px;float k=exp(-abs(z(q)-c)*9.)+.0001;s+=texture2D(tA,q).x*k;w+=k;}float a=s/w;vec4 t=texture2D(tC,u);gl_FragColor=vec4(t.rgb*mix(vec3(.23,.17,.26),vec3(1.),a),t.a);}`});this.q=new FullScreenQuad()}
+ render(R,wb,rb){const S=this.S,v=this.tembus.filter(o=>o.visible);v.forEach(o=>o.visible=false);S.overrideMaterial=this.nm;const f=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.setRenderTarget(this.nt);R.setClearColor(0x8080ff,1);R.clear();R.render(S,this.cam);R.setClearColor(0,0);S.overrideMaterial=null;R.shadowMap.autoUpdate=f;v.forEach(o=>o.visible=true);
+  this.a.uniforms.pi.value.copy(this.cam.projectionMatrixInverse);this.a.uniforms.pr.value.copy(this.cam.projectionMatrix);this.q.material=this.a;R.setRenderTarget(this.at);this.q.render(R);this.b.uniforms.tC.value=rb.texture;this.b.uniforms.kn.value.set(this.cam.near,this.cam.far);this.q.material=this.b;R.setRenderTarget(this.renderToScreen?null:wb);this.q.render(R)}
+ setSize(){}}

@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Outfit;font-weight:500;src:url(/node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:700;src:url(/node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:900;src:url(/node_modules/@fontsource/outfit/files/outfit-latin-900-normal.woff2)}
+@font-face{font-family:Lilita;src:url(/node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2)}
+body{margin:0;background:#111}canvas{height:100vh;display:block;margin:auto}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">const r=new URLSearchParams(location.search).get('reel');import(`/reels/${r}/film.js`).catch(e=>{window.FAIL=e.stack||String(e);console.error(e)})</script>

@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.awan.json*
+*.tmp~
+*.dari-cloud.*
+__pycache__/
+# isi yang tinggal di Genfity Cloud, diambil dengan: node tools/awan.mjs ambil
+/docs/
+/inspirasi/
+/stok/
+/referensi-masuk/
+/reels/*/*
+!/reels/*/film.js
+!/reels/*/dunia.js
+# hasil dan sementara
+/out/
+/siap-upload/
+/audio/
+/arsip/
+/reels/9?-coba*/
+/reels/pasang.log
+/.claude/skills/elevenlabs*/
+/.claude/settings.local.json

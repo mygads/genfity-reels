@@ -1,0 +1,3 @@
+# cocokkan rekaman dengan naskah, 2 sekaligus. Pakai: bash tools/pasang-massal.sh 07-a 08-b ...
+cek(){ [ -s reels/$1/out/r.txt ] || { echo "== $1: belum ada rekaman"; return; }; node tools/reel.mjs pasang $1 "$(cat reels/$1/out/r.txt)" > reels/$1/out/pasang.log 2>&1; echo "== $1: $(grep -hE '^kata cocok|^naskah:|^PERIKSA|^naskah lolos|Terlalu banyak' reels/$1/out/pasang.log | cut -c1-330 | tr '\n' ' ')"; }
+i=0; for n in "$@"; do cek $n & i=$((i+1)); [ $((i%2)) = 0 ] && wait; done; wait

@@ -1,0 +1,3 @@
+# rekam banyak naskah sekaligus (Infron). Pakai: INFRON_KEY=... bash tools/massal.sh 07-a 08-b ...
+rec(){ REEL=$1 MESIN=${MESIN:-infron} PYTHONIOENCODING=utf-8 uv run -q --python 3.12 python tools/rekam.py reels/$1/out/r.txt > reels/$1/out/rekam.log 2>&1; f=$(cat reels/$1/out/r.txt 2>/dev/null); echo "$1: $(tail -1 reels/$1/out/rekam.log) | $( [ -n "$f" ] && ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; }
+i=0; for n in "$@"; do rec $n & i=$((i+1)); [ $((i%3)) = 0 ] && wait; done; wait
