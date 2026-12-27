@@ -37,7 +37,7 @@ Premis boleh ngawur, ilmunya harus benar, promosinya satu kali di belakang, kali
 2. Sebabnya, dengan perumpamaan sehari-hari yang diperagakan.
 3. Istilah nyata: "ini namanya, bottleneck".
 4. Cara mengatasinya, berguna walau tidak daftar.
-5. Genfity Order setelah sekitar 70%: paket Starter gratis, order.genfity.com.
+5. Genfity Order setelah sekitar 70%: paket **Free** gratis (Starter sekarang berbayar), order.genfity.com.
 6. Tokoh yang sial dari awal dibayar di kalimat terakhir.
 
 Pola lain, takaran kata, dan aturan klaim ada di skill.

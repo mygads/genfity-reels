@@ -53,12 +53,12 @@ Ini hasil koreksi user, jangan diulang salahnya:
 13. **Musik dan bunyi dibuat sendiri** di `tools/audio.py`: `pembuka`, `jalan`, `tegang`, `pesta`, `lesu` (angklung = ciri khas). Jangan pakai lagu dari perpustakaan Instagram untuk promosi. Mengunduh musik harus izin user dulu. Setiap benda yang terlihat bergerak punya bunyinya, plus suasana tempat lewat `suasanaBunyi`.
 
 Klaim:
-- "Gratis, nggak bayar sama sekali" hanya untuk **paket Starter**, jadi nama paketnya harus disebut. Isinya: kasir, pesan lewat QR, stok dasar, laporan dasar, dine-in/takeaway/delivery, sampai 25 menu, **1 akun staf**. Pesan bareng (satu grup sampai 15 orang) ada di kode tanpa batas paket, dicek 25 Des 2026, tapi tidak tertulis di halaman harga.
+- "Gratis, nggak bayar sama sekali" hanya untuk **paket Free**, jadi nama paketnya harus disebut. Sejak Des 2026 **Starter berbayar** (Rp29.000 per bulan atau Rp250 per pesanan) dan Pro Rp49.000: jangan sebut Starter gratis. Isinya: kasir, pesan lewat QR, stok dasar, laporan dasar, dine-in/takeaway/delivery, sampai 25 menu, **1 akun staf**. Pesan bareng (satu grup sampai 15 orang) ada di kode tanpa batas paket, dicek 25 Des 2026, tapi tidak tertulis di halaman harga.
 - Laporan mencatat penjualan, bukan untung bersih. Jangan bilang "untungnya langsung kelihatan".
 - Jangan pakai "500+ bisnis" atau angka testimoni dari halaman depan kecuali user memberi buktinya.
 - Dicek di kode 25 Des 2026, tanpa kunci paket: pesan bareng, bagi tagihan, harga spesial, prakiraan stok (selalu sebut perkiraan). Belum tertulis di halaman harga.
 - Resep atau bahan baku belum selesai dibuat, jangan dipromosikan. Poin pelanggan khusus Pro.
-- Berbayar (Pro): layar dapur, antrean, layar pelanggan, reservasi, pesanan terjadwal, edit pesanan, reset stok otomatis. Rp150.000 per bulan atau Rp500 per pesanan.
+- Berbayar, dicek di halaman harga 28 Des 2026. **Starter** (Rp29.000 per bulan atau Rp250 per pesanan): menu tanpa batas, 3 staf, layar dapur dan antrean, layar pelanggan, ubah pesanan yang sudah masuk. **Pro** (Rp49.000 per bulan): 3 toko, 10 staf, reservasi, pesanan terjadwal, poin pelanggan, email promosi, pengantaran dan kurir.
 - Sebelum membuat reel baru, buka https://order.genfity.com/id/pricing dan pastikan masih sama. Kalau berubah, ikuti halaman itu dan beri tahu user.
 - Jangan pakai "gratis selamanya", "100% gratis", testimoni karangan, atau statistik tanpa sumber. Hitungan uang disebut "contoh".
 - Jangan janji pasti viral.

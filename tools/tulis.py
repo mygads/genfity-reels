@@ -22,6 +22,6 @@ for n,B in R.items():
     if len(re.sub(r"\[[^\]]*\]","",L[0]["text"]).split())>13: W.append("hook panjang")
     if J[n]=="hibur":
         if "enfity" in k: W.append("hiburan tidak boleh jualan")
-    elif "Starter" not in k or "order.genfity.com" not in k: W.append("Starter/alamat kurang")
+    elif "Free" not in k or "order.genfity.com" not in k: W.append("paket Free/alamat kurang")
     if re.search(r"\d",k): W.append("ada angka digit")
     print(n,J[n],len(k.split()),"kata, sekitar",round(len(k.split())/2.42),"dtk,",len(re.findall(r"\[",s)),"emosi",W or "ok")

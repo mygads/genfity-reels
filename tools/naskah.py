@@ -29,7 +29,7 @@ if EL and not TG: W.append("belum ada tanda emosi, suara ElevenLabs bisa datar")
 if EL and re.search(r"\d{4}|\d[.,]\d",txt): W.append("ada angka panjang, tulis misalnya 750 ribu")
 for k in [] if EL else ["Namanya","Aplikasinya","Kenalin","Biarin"]:
     if re.search(r"\b"+k+r"\b",txt): W.append(f'"{k}" terdengar aneh di suara ini, ganti kalimatnya')
-if re.search("gratis",txt,re.I) and "Starter" not in txt: W.append('ada kata "gratis" tapi paket Starter tidak disebut')
+if re.search("gratis",txt,re.I) and "Free" not in txt: W.append('ada kata "gratis" tapi paket Free tidak disebut (Starter sekarang berbayar)')
 if JN!="hibur" and "order.genfity.com" not in txt: W.append("alamat order.genfity.com belum diucapkan")
 if re.search(r"dapur otomatis|layar dapur|kitchen|reservasi|nomor antrean|antrean digital|layar antrean",txt,re.I): W.append("fitur ini Pro (berbayar), jangan digabung dengan kata gratis")
 print(f"naskah: {len(txt.split())} kata, {D:.1f} dtk, hook {L[0]['e']:.1f} dtk"); print("\n".join("PERIKSA: "+w for w in W) or "naskah lolos semua cek")
