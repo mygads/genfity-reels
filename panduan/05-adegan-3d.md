@@ -1,6 +1,6 @@
 # Membuat adegan 3D
 
-Tidak pakai Blender. Semua bentuk dibuat dari kode three.js, digambar Chrome per gambar, lalu disatukan ffmpeg. Tiap gambar dihitung dari **detik ke berapa** (`t`), jadi hasilnya selalu sama dan bisa dirender tidak berurutan.
+Tidak perlu Blender (kapan perlu: lihat `10-pilihan.md`). Semua bentuk dibuat dari kode three.js, digambar Chrome per gambar, lalu disatukan ffmpeg. Tiap gambar dihitung dari **detik ke berapa** (`t`), jadi hasilnya selalu sama dan bisa dirender tidak berurutan.
 
 ## File per video
 
@@ -14,6 +14,8 @@ Tidak pakai Blender. Semua bentuk dibuat dari kode three.js, digambar Chrome per
 | File | Isi |
 |---|---|
 | `sinema.js` | Mesin utama: langit, cahaya, lensa, kabut, asap, perpindahan adegan, teks bawah, `putar()` |
+| `efek.js` | Bahan tambahan, basah, tembus cahaya, tepi menyala, genangan, tanaman, model `.glb` |
+| `gerak.js` | Kamera tenang, cara masuk, gerak hidup, reaksi, partikel |
 | `bantu.js` | `sh` (satu bidikan), `jd`/`judul` (tulisan), `jatuh`, `lengkung`, `pop`, `gratis` (kartu gratis), `penutup` (kartu akhir) |
 | `bahan.js`, `benda.js` | Bahan kayu, logam, kain. Meja, piring, HP, dan lainnya |
 | `manusia.js` | Orang dengan jari, bibir, kelopak mata |
@@ -51,6 +53,7 @@ Contoh lengkap: `reels/08-stiker-hantu/` (detail tinggi), `reels/17b-anti-mantan
 
 Selera terbaru selalu ada di `docs/koreksi-user.md`. Yang sudah pasti:
 
+- **Pakai 11 teknik gambar** di `10-pilihan.md`, dan gerak siap pakai di `gerak.js` sebelum menulis sendiri.
 - **Kamera tenang.** `roll:0, gy:0`. Tidak berputar-putar, sedikit potongan, meluncur pelan. Penonton selalu tahu ini di mana.
 - **Tidak terlalu dekat.** Tokoh terlihat utuh dan menghadap kamera.
 - **Benda menempel di tempatnya.** Yang dipegang ikut posisi tangan, yang berenang ada di dalam air. Cek dari dekat.

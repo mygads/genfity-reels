@@ -300,6 +300,7 @@ def gimBos(b0,b1,g=1):                        # sarang bos: bas kotak ngotot, na
         if k%4==0:mus.add(taiko(),b*B,.4*g)
         for i in (0,2):mus.add(kotak8(ns[rf[(2*k+i//2)%8]%len(ns)],B*.4,.125,9,1),T16(b,i),.24*g,.3*(-1)**k)
 MUSIK={'mainan':mainan,'gim':gim,'gimSepi':lambda a,b,g=1:gim(a,b,g,1),'gimBos':gimBos,'barak':barak,'radio':radio,'senar':senar,'misi':misi,'rindu':rindu,'koto':koto,'pabrik':pabrik,'seram':seram,'detektif':detektif,'bursa':bursa,'pembuka':pembuka,'jalan':jalan,'tegang':tegang,'pesta':pesta,'lesu':lesu,'groove':groove,'tip':tip,'theme':theme,'malam':malam,'mesin':mesin}
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'musik.py'),encoding='utf-8').read(),'musik.py','exec'))
 for n,a,b,*x in CU['musik']:MUSIK[n](bt(a),bt(b),*x)   # urutan & suasana dari film.js tiap reel
 for x0,x1 in CU['mute']:                     # musik berhenti sebentar: penonton menunggu
     n0,n1=max(0,int(x0*SR)),int(x1*SR);e=np.ones(len(mus.x));fo,fi=int(.09*SR),int(.03*SR);e[n0:n1]=0
@@ -548,6 +549,7 @@ def B3():
     lv.update({'batuGo':.5,'servo':.2,'servoTurun':.2,'lemas':.42,'pegas':.36,'las':.26,'besiP':.36,'taiko3':.7,'gong':.5,'kayuPutar':.5,'blok':.85})
     for n,g in b.items():BANK[n]=(lambda g=g:(lambda y:y/np.abs(y).max())(np.asarray(g(),float)));LV[n]=lv[n]
 if CU.get('mutu')==2:B3()
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'bunyi.py'),encoding='utf-8').read(),'bunyi.py','exec'))
 for n in L2:
     if n not in BANK:BANK[n]=lambda n=n:(lambda y:y/np.abs(y).max())(np.asarray(B2(n)(),float))
     LV.setdefault(n,L2[n])
@@ -559,8 +561,12 @@ def burung(l):
     return o*.5+bp(nz(l),200,900,1)[:len(o)]*.12
 if CU.get('ambien'):                          # rekaman kerumunan 9 detik, ujungnya disambung halus lalu diulang
     GM=gumam(9.5);x_=int(.5*SR);w_=np.linspace(0,1,x_)[:,None];GM[:x_]=GM[:x_]*w_+GM[-x_:]*(1-w_);GM=GM[:-x_]
+def AMB4(q,l):                                # bunyi 'Suasana tempat' diulang dengan ujung saling menimpa, jadi tidak ada jeda
+    y=np.asarray(B4[q][0](),float);y=y if y.ndim==2 else st(y);n=int(l*SR);d=max(1,len(y)-int(.8*SR));o=np.zeros((n+len(y),2))
+    for i in range(0,n,d):o[i:i+len(y)]+=y
+    return o[:n]*.033/np.sqrt((y**2).mean())
 for n,a,b,g in CU.get('ambien',[]):
-    l=max(.5,b-a);y={'pabrik':lambda:(lambda t:st(sum(np.sin(2*np.pi*h*t+k)/(k+1) for k,h in enumerate([49.7,99.6,149,201]))*.022*(1+.2*np.sin(2*np.pi*.7*t))+bp(nz(l+.1),120,1100,1)[:len(t)]*.035)+tumpuk(l+.6,*[(modal([410,930,1510,2440],[9,12,17,24],[1,.7,.5,.3],.5),R.random()*max(.1,l-.5),.01+.02*R.random()) for _ in range(int(l*1.1)+1)])[:len(t),None]*np.array([[.8,1.1]]))(tv(l)),'orang':lambda:np.tile(GM,(int(l*SR/len(GM))+1,1))[:int(l*SR)]*.085,'siang':lambda:st(burung(l),.3)*.05,'malam':lambda:st(jangkrik(l)*.055+bp(nz(l),200,700,1)[:int(l*SR)]*.02,-.4)}[n]();e=np.clip(np.arange(len(y))/SR/.5,0,1)*np.clip((len(y)-np.arange(len(y)))/SR/.5,0,1);AMB.add(y*e[:,None],a,g)
+    l=max(.5,b-a);y=AMB4(n,l) if n in B4 else {'pabrik':lambda:(lambda t:st(sum(np.sin(2*np.pi*h*t+k)/(k+1) for k,h in enumerate([49.7,99.6,149,201]))*.022*(1+.2*np.sin(2*np.pi*.7*t))+bp(nz(l+.1),120,1100,1)[:len(t)]*.035)+tumpuk(l+.6,*[(modal([410,930,1510,2440],[9,12,17,24],[1,.7,.5,.3],.5),R.random()*max(.1,l-.5),.01+.02*R.random()) for _ in range(int(l*1.1)+1)])[:len(t),None]*np.array([[.8,1.1]]))(tv(l)),'orang':lambda:np.tile(GM,(int(l*SR/len(GM))+1,1))[:int(l*SR)]*.085,'siang':lambda:st(burung(l),.3)*.05,'malam':lambda:st(jangkrik(l)*.055+bp(nz(l),200,700,1)[:int(l*SR)]*.02,-.4)}[n]();e=np.clip(np.arange(len(y))/SR/.5,0,1)*np.clip((len(y)-np.arange(len(y)))/SR/.5,0,1);AMB.add(y*e[:,None],a,g)
 for n,t,g,p in CU['cues']:fx.add(BANK[n](),t-(.2 if n=='whip' else 0),g*LV.get(n,.55),p)
 # ---------------- mix
 ir=np.stack([R.normal(size=int(.9*SR)),R.normal(size=int(.9*SR))],1)*np.exp(-tv(.9)*6.5)[:,None];ir/=np.sqrt((ir**2).sum(0))
@@ -570,13 +576,13 @@ m,s=wrap(rev(mus.x,.16)),rev(fx.x,.1)[:N]
 raw=subprocess.run(['ffmpeg','-v','error','-i',DR+'/vo.wav','-af','highpass=f=85,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3400:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
 v=np.frombuffer(raw,np.float32).astype(float);v=np.pad(v,(0,max(0,N-len(v))))[:N]
 rms=lambda x:np.sqrt((x[np.abs(x)>1e-3]**2).mean())
-v*=.16/rms(v);env=np.sqrt(f(v**2,'low',5,1).clip(0));duck=1-.62*np.clip(env/.09,0,1)
+v*=.16/rms(v) if np.abs(v).max()>1e-3 else 0;env=np.sqrt(f(v**2,'low',5,1).clip(0));duck=1-.62*np.clip(env/.09,0,1)
 m*=(.098 if 'ambien' in CU else .115)/rms(m)
 if CU.get('mutu')==2:s=np.tanh(s*.95)*.8+AMB.x[:N]*.8
 elif 'ambien' in CU:s=np.tanh(s*1.05)*.72+AMB.x[:N]*.7
 else:s*=.55/np.abs(s).max()*1.5
 mix=v[:,None]+m*duck[:,None]+s*(1-.3*np.clip(env/.09,0,1))[:,None]
-print('rms vo %.3f musik %.3f sfx %.3f'%(rms(v),rms(m*duck[:,None]),rms(s)))
+np.abs(v).max()<=1e-3 and v.__setitem__(slice(0,9),2e-3);print('rms vo %.3f musik %.3f sfx %.3f'%(rms(v),rms(m*duck[:,None]),rms(s)))
 os.makedirs(DR+'/out',exist_ok=True)
 def ff(args,x):return subprocess.run(['ffmpeg','-y','-v','info','-f','f32le','-ac','2','-ar',str(SR),'-i','-',*args],input=x.astype(np.float32).tobytes(),capture_output=True).stderr.decode(errors='ignore')
 def lufs(x):return float(ff(['-af','ebur128','-f','null','-'],x).rsplit('I:',1)[1].split('LUFS')[0])

@@ -58,6 +58,7 @@ User juga bisa menaruh video sendiri di cloud, folder `_studio/referensi-masuk`.
 | `panduan/07-render-upload.md` | Render, periksa, caption, kirim ke cloud |
 | `panduan/08-cloud.md` | Cara kerja sinkron dan kalau bentrok |
 | `panduan/09-prompt.md` | Kalimat siap tempel untuk memulai agen |
+| `panduan/10-pilihan.md` | Menu pilihan: 11 teknik gambar, gerak, partikel, suasana, dan soal Blender |
 
 ## Batas
 

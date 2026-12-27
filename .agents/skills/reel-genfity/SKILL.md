@@ -34,7 +34,7 @@ Ini hasil koreksi user, jangan diulang salahnya:
 3. **order.genfity.com** diucapkan dan tampil lewat `kartuPenutup` di akhir.
 4. **Mata, HP, tablet, karakter selalu sama.** Pakai yang ada di `film/`. Layar HP hanya dari `film/ui.js`. Jangan pakai `lookAt()` untuk bagian wajah.
 5. **Detail tinggi, kamera tenang.** User menolak reel 08 versi pertama karena terlalu polos dan sepi gerak, lalu menolak 09, 12, 17 karena kamera muter-muter, terlalu dekat, benda tidak pas tempatnya, dan dunianya terasa sama. Jadi:
-   - Mesin: `film/sinema.js`, `manusia.js`, `bahan.js`, `benda.js`, `bantu.js`. Benda kecil di latar tetap hidup.
+   - Mesin: `film/sinema.js`, `manusia.js`, `bahan.js`, `benda.js`, `bantu.js`, `efek.js` (11 teknik gambar), `gerak.js` (kamera tenang, gerak, partikel). Pilihannya di `panduan/10-pilihan.md`: lihat dulu sebelum menulis sendiri. Benda kecil di latar tetap hidup.
    - Kamera tidak miring dan tidak berputar (`roll:0, gy:0`), sedikit potongan, meluncur pelan, tempat kejadian selalu jelas, tokoh terlihat utuh dan menghadap kamera.
    - Tiap reel ganti medium dan bentuk tokoh, bukan cuma lokasi.
    - Benda menempel di tangan atau tempatnya. Satu gerak jelas per kejadian.
