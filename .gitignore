@@ -12,8 +12,7 @@ __pycache__/
 /stok/
 /referensi-masuk/
 /reels/*/*
-!/reels/*/film.js
-!/reels/*/dunia.js
+!/reels/*/*.js
 # hasil dan sementara
 /out/
 /siap-upload/
