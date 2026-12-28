@@ -1,7 +1,7 @@
 // REEL 09b: gedung dibelah dari samping. Bahasa kamera: SELALU lurus dari depan, simetris, pindah tempat dengan menembus dinding, mundur lurus, atau ikut lift. Tidak pernah miring, tidak pernah menyudut.
 import {S,THREE,cam,D,X,W,H,PI,sin,cos,at,wd,end,cue,suasana,putar,genangan,surya,sorot,isi,langit,clamp,lerp,prog,io,out,inn,INK,OR,kartu,tulis,muncul,L1,L2,L3} from '/film/sinema.js';
 import {F,sh,jd,judul,pop,taruh,jatuh,lengkung,ukurT} from '/film/bantu.js';import {MR,HJ} from '/film/benda.js';import {MUL,DUDUK,langkah} from '/film/manusia.js';import {kabut} from '/film/efek.js';import {mj} from '/film/anim.js';
-import {XB,XG,XW,XM,Y1,Y2,YR,label,mobil,LB,lift,luar,awan,kelopak,SEL,NG,YPG,goban,POLA,mangkuk,XP,YP,kubus,laser,panahB,papanH,jam,alat,sinar,SD,YD,kotakS,antre,tLB,WR,standQR,hpS,slamet,hara,kawan,kenji,yuki,mekanik,ahli,krA,krB,hutan,tgH,tgK,batuJ} from './dunia.js';
+import {XB,XG,XW,XM,Y1,Y2,YR,label,mobil,LB,lift,luar,awan,kelopak,SEL,NG,YPG,goban,POLA,mangkuk,XP,YP,kubus,laser,panahB,papanH,jam,alat,sinar,SD,YD,kotakS,antre,tLB,WR,standQR,hpS,slamet,hara,kawan,kenji,yuki,mekanik,ahli,krA,krB,hutan,tgH,tgK,batuJ,GD,mejaW} from './dunia.js';import {mulai2,atas2,sembunyi2,T2} from './bagian2.js';import {koki,pemilik,pbA,pbB,XS} from './dunia2.js';
 const {abs,max,min,exp,floor}=Math,w=wd,u01=(t,a,b)=>mj(prog(t,a,b)),deg=PI/180;
 export const AKHIR=at('masalah')-.1;
 const tTp=w('hook','tapi'),tOn=w('hook','onderdil'),tMb=w('hook','mobil'),tJp=at('pabrik'),tPb=w('pabrik','pabrik'),tTm=w('pabrik','ditempelin'),tSc=at('satu'),tSk=w('satu','sekali'),tDu=w('satu','dua'),tSp=w('satu','sepuluh'),tLm=w('satu','lama'),tMu=at('muat'),tDk=w('muat','dikit'),tGr=w('muat','garis'),tDb=w('muat','dibaca'),tAr=w('muat','arah');
@@ -10,7 +10,7 @@ const tHr=at('hara'),tNm=w('hara','namanya'),tMs=w('hara','masahiro'),tSu=w('har
 const FV=20,KD=(x,y,h,z=1)=>{const d=h/2/Math.tan(FV*1.14/2*deg);return{x,y,h,p:[x,y,z+d],l:[x,y,z],f:FV,fok:[x,y,z-.95],ap:.22,roll:0,gy:0,ao:1.25,bloom:.16}};
 const KL=(t,K)=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const[a,A]=K[i],[b,B]=K[i+1]||K[i],q=mj(clamp((t-a)/((b-a)||1)));return KD(lerp(A[0],B[0],q),lerp(A[1],B[1],q),exp(lerp(Math.log(A[2]),Math.log(B[2]),q)))};
 const semuaT=[slamet,hara,kawan,kenji,yuki,mekanik,ahli,krA,krB];
-const bersih=t=>{suasana('siang');genangan(0,0);kabut('#cfe3ee',.0022);S.environmentIntensity=.5;isi.intensity=.62;isi.color.set('#fff3e2');isi.groundColor.set('#d8b48c');langit.visible=true;
+const bersih=t=>{sembunyi2();GD.visible=lift.visible=true;luar.position.x=hutan.position.x=0;mejaW.position.z=.12;mejaW.rotation.y=0;standQR.position.set(XW+.40,.77,.42);standQR.rotation.y=0;suasana('siang');genangan(0,0);kabut('#cfe3ee',.0022);S.environmentIntensity=.5;isi.intensity=.62;isi.color.set('#fff3e2');isi.groundColor.set('#d8b48c');langit.visible=true;
  for(const p of semuaT)p.root.visible=false;for(const g of[mobil,WR,standQR,hpS,kotakS,alat,sinar,laser,tgH,tgK,...panahB,...kubus,...antre,...label,...batuJ,...mobil.bagian])g.visible=false;luar.visible=hutan.visible=true;kelopak.hilang();awan(t);lift.position.y=Y1;goban.position.set(XM,YPG+.081,.02);goban.rotation.set(0,0,0);goban.scale.setScalar(1);goban.traverse(o=>{if(o.isMesh)o.castShadow=true});papanH.tulis(t>tLm?10:0);jam.a.rotation.z=-.8;jam.b.rotation.z=.4};
 // matahari dari depan kiri supaya masuk ke ruang yang terbelah
 const terang=(x,y,{k=3.0,lp=1.6,wrn='#fff0d8'}={})=>{surya.target.position.set(x,y,-.3);surya.position.set(x-5.5,y+5.6,12);surya.color.set(wrn);surya.intensity=k;surya.target.updateMatrixWorld();L1.color.set('#ffd9a6');L1.position.set(x,y+.9,.75);L1.intensity=lp;L2.color.set('#ffe6c4');L2.position.set(x-1.4,y+1.0,.3);L2.intensity=lp*.6;L3.color.set('#ffe6c4');L3.position.set(x+1.4,y+1.0,.3);L3.intensity=lp*.6;sorot.intensity=0};
@@ -88,7 +88,7 @@ sh(c4,c5,t=>{bersih(t);terang(XM,YR+1.2,{k:2.6});batuan(t);const G0=[XM,YPG+.081
 },t=>{const q=prog(t,c4,c5),h=lerp(1.32,1.16,q),d=h/2/Math.tan(FV*1.14/2*deg),y=YPG+.1;return{p:[XM,y+d,.075+d*.02],l:[XM,y,.075],f:FV,fok:[XM,y,.02],ap:.25,roll:0,gy:0,ao:1.3,bloom:.12}});
 // ================= 5. "Lah. Ini bisa nyimpan data." lalu papannya berdiri: ke samping, ke bawah
 const cN=tKr-.12,cE=AKHIR;
-sh(c5,99,t=>{bersih(t);const nk=u01(t,cN,cN+.85);terang(XM+.2,YR+1.3,{k:lerp(3,2.3,nk),lp:1.6*(1-nk)});kelopakJ(t);penghuni(t);
+sh(c5,AKHIR,t=>{bersih(t);const nk=u01(t,cN,cN+.85);terang(XM+.2,YR+1.3,{k:lerp(3,2.3,nk),lp:1.6*(1-nk)});kelopakJ(t);penghuni(t);
  const gs=(i,j)=>{let g=0;const a=(t-tSm+.12)/.62*19-i;if(a>0&&a<9)g=max(g,exp(-a*.55));const b=(t-tBw+.12)/.62*19-j;if(b>0&&b<9)g=max(g,exp(-b*.55));return g};
  batuan(t,0,prog(t,tMt+.1,tMt+.95),t>cN?gs:null);
  goban.position.set(XM+.0,lerp(YPG+.081,YR+2.18,nk),lerp(.02,.45,nk));goban.rotation.x=PI/2*nk;goban.scale.setScalar(lerp(1,2.02,nk));goban.traverse(o=>{if(o.isMesh)o.castShadow=nk<.02});goban.position.y+=nk*.012*sin(t*1.6);
@@ -100,13 +100,14 @@ sh(c5,99,t=>{bersih(t);const nk=u01(t,cN,cN+.85);terang(XM+.2,YR+1.3,{k:lerp(3,2
  kawan.set({x:XM+.98,y:YR+.04,z:.02,ry:-PI/2+.30,...DUDUK,lean:.10-.10*nk,ke:t>cN+.3?ATS:t>tLah?[XM,YR+1.35,-.6]:PG,mulut:t>cN+.3?MUL.kaget:t>tLah+.2?MUL.ragu:MUL.datar,mata:t>cN+.3?1.25:1,alis:t>tLah?.7:0,hz:t>tLah+.2&&t<cN?.16:0,keL:[XM+.60,YR+lerp(.68,.95,nk),.28],ikL:1,keR:t>tLah+.4&&t<cN+.2?[XM+.86,YR+1.52,-.12]:[XM+.58,YR+.68,-.2],ikR:1,tanganR:'rileks'},t);
 },t=>{const q=u01(t,cN,cN+.9),s=prog(t,c5,cN);return KD(lerp(XM+.36,XM+.18,q),YR+lerp(lerp(1.10,1.13,s),1.86,q),lerp(lerp(3.15,2.85,s),3.95,q)-.10*prog(t,cN+.9,cE))});
 const Lb2=SEL*19.7/2*2.02;
+mulai2({goban,YPG,KD,KL,bersih,terang,penghuni,kelopakJ,mobilRakit});
 // ================= tulisan
 jd('Awalnya BUKAN buat menu!',.02,tTp-.05,{w:OR,z:64,r:-.02,y:350});
-const atas=t=>{judul(t);
+const atas=t=>{judul(t);atas2(t);
  muncul(t,W/2,352,tJp-.02,tPb-.12,()=>{kartu(-440,-100,880,200,34);tulis('JEPANG',0,-34,54,'#c4553a',{al:'center',ls:14});tulis('awal 1990-an',0,40,72,INK,{al:'center'})});
  muncul(t,W/2,352,tMs-.08,tSu+.1,()=>{kartu(-440,-100,880,200,34);tulis('Masahiro Hara',0,-28,80,INK,{al:'center'});tulis('insinyur, penemu kode QR',0,48,44,'#c4553a',{al:'center',w:700})});
  muncul(t,W/2,352,tDk-.10,tGr-.2,()=>{kartu(-330,-66,660,132,34);tulis('± 20 angka saja',0,3,66,MR,{al:'center'})});
- [['Barcode','± 20 angka',INK,tMt-.05],['QR','± 7.000 angka',OR,tJh-.08]].forEach(([l,v,c,s],i)=>muncul(t,W/2,300+i*132,s,AKHIR+.6,()=>{kartu(-430,-54,860,i?146:108,26);tulis(l,-392,3,50,c);tulis(v,392,3,56,i?OR:INK,{al:'right'});if(i)tulis('sumber: qrcode.com',392,60,28,'#7b8092',{al:'right',w:700})}));
+ [['Barcode','± 20 angka',INK,tMt-.05],['QR','± 7.000 angka',OR,tJh-.08]].forEach(([l,v,c,s],i)=>muncul(t,W/2,300+i*132,s,AKHIR+.35,()=>{kartu(-430,-54,860,i?146:108,26);tulis(l,-392,3,50,c);tulis(v,392,3,56,i?OR:INK,{al:'right'});if(i)tulis('sumber: qrcode.com',392,60,28,'#7b8092',{al:'right',w:700})}));
 };
 {const C=cue;C('kafe',0,.25);C('sentuh1',.95,.4);C('scan',1.22,.8);C('sukses1',1.35,.4);C('wusPanjang',a1,.6);C('wusPendek',tOn,.5);for(let i=0;i<8;i++)C(i%2?'besi':'papan',tOn+.12+i*.09,.35);C('hantam',tMb+.26,.55);C('klaksonMobil',tMb+.42,.35);
 C('wusDalam',cJ,.55);C('sukses2',tJp+.1,.25);C('wusPanjang',cG,.5);C('roda',tPb+.6,.3);TJ.forEach((a,i)=>C('tempel',a,.75,-.2+.04*i));
@@ -115,4 +116,4 @@ C('wusPanjang',c2,.45);for(let i=0;i<20;i+=2)C('ketukKertas',w('muat','muatnya')
 C('wusPendek',c3,.4);C('belPintu',c3+.75,.35);C('lift',tN0,.8);C('ding',tN1,.7);C('pagiBurung',tN1-.3,.6);for(let i=0;i<6;i++)C('langkah3',tW1+.1+i*.21,.4);C('derit',tW2+.3,.4);
 C('papan',tBt+.22,.9,-.15);C('papan',tPt+.10,.9,.15);for(let i=0;i<13;i++)C('papan',tPt+.55+i*.088,.35,(i%5-2)*.12);
 C('mikir',tLi-.1,.35);C('kaget',tLah-.06,.6);C('ideMuncul',tNy-.1,.6);C('naikPendek',cN-.1,.45);C('wusDalam',cN,.45);for(let i=0;i<14;i++)C('papan',tKr+.5+i*.08,.25,(i%5-2)*.12);C('wusPendek',tSm-.1,.5);C('berkilau',tSm,.4);C('wusPendek',tBw-.1,.5);C('berkilau',tBw,.4);C('pop',tMt-.05,.5);C('kayuPutar',tMt+.3,.5);C('cap',tJh-.05,.6);C('sukses2',tJh+.15,.45)}
-putar({c:{gudang:tPb,muat:c2,hara:c3,batu:c4,lah:c5,arah:cN},film:F,atas,bpm:96,kunci:/^(kotak|bukan|onderdil|mobil|jepang|barcode|satu-satu|sepuluh|lama|dikit|garis|satu|arah|masahiro|hara|go|hitam|putih|lah|data|samping|bawah|banyak)$/i,mute:[[tLah-.35,tLah-.04]],suasanaBunyi:[],musik:[['bossa','0','hook+0'],['mainan','0','muat'],['tip','muat','hara',['Am','F']],['koto','hara','arah'],['akustik','arah','D']].slice(1)});
+putar({c:{gudang:tPb,muat:c2,hara:c3,batu:c4,lah:c5,arah:cN,...T2},film:F,atas,bpm:96,kunci:/^(kotak|bukan|onderdil|mobil|jepang|barcode|satu-satu|sepuluh|lama|dikit|garis|satu|arah|masahiro|hara|go|hitam|putih|lah|data|samping|bawah|banyak|masalah|bingung|koran|majalah|kardus|bulan|jarang|ketemu|tiga|pojoknya|hei|kebalik|kebaca|slamet|putar|dikenalin|warung|beda|nomor|mejanya|masuk|teriak|genfity|gratis|rupiah|catur|keluar|order\.genfity\.com)$/i,mute:[[tLah-.35,tLah-.04]],suasanaBunyi:[],musik:[['mainan','0','muat'],['tip','muat','hara',['Am','F']],['koto','hara','arah'],['akustik','arah','masalah'],['detektif','masalah','ketemu'],['mainan','ketemu','slamet'],['keroncong','slamet','meja'],['akustik','meja','nomor'],['santai','nomor','akhir'],['keroncong','akhir','cta'],['santai','cta','D']]});
