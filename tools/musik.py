@@ -148,5 +148,17 @@ def kuis(b0,b1,g=1):                            # waktu berpikir: detik jam dan 
         for i in(0,.5):mus.add(gesek([ns[(k*2+int(i*2))%3]],B*.18),(b+i)*B,.6*g,.2)
         if q==3:mus.add(marimba(ns[3],.4),(b+.5)*B,.5*g,.3)
         if k%8==0:mus.add(dentum(),b*B,.6*g)
-MUSIK4={'santai':(santai,'lofi pelan, hangat','ngobrol, tips, malam'),'dangdut':(dangdut,'kendang dan suling','warung, lucu, rakyat'),'keroncong':(keroncong,'petikan bersahutan dan suling','nostalgia, desa, tempo dulu'),'gamelan':(gamelan,'logam Jawa dan gong','tradisi, kerajaan, tenang'),'bossa':(bossa,'gitar nilon santai','kafe, kopi, pagi'),'reggae':(reggae,'pantai','liburan, santai, minuman'),'funk':(funk,'bas lincah','percaya diri, pamer hasil'),'rok':(rok,'gitar keras','semangat, adu, lomba'),'epik':(epik,'orkestra besar','perjuangan, film laga'),'tenang':(tenang,'mengambang, tanpa ketukan','haru, renungan, penjelasan'),'akustik':(akustik,'gitar, tepuk tangan, siulan','cerah, promosi ramah'),'jalanan':(jalanan,'bas besar, simbal rapat','anak muda, cepat'),'ayunan':(ayunan,'jazz lincah','kucing-kucingan, gaya lama'),'sirkus':(sirkus,'pawai badut','kacau, konyol'),'rebana':(rebana,'rebana dan suling','Ramadan, Lebaran, hajatan'),'kuis':(kuis,'detik jam berdetak','tebak-tebakan, hitung mundur')}
+def savana(b0,b1,g=1):                          # dokumenter satwa: kalimba berputar, gendang jauh, suling pendek memanggil
+    ak=['Am','Am','F','G'];put=[0,2,1,3,2,1,3,2]
+    for b,k,q,r,ns in _lagu(b0,b1,ak,4,4):
+        for i in range(2):
+            n=ns[put[(k*2+i)%8]];y=marimba(n,.7);mus.add(y+.35*dsp.ks_pluck(hz(n),.7,.5,.04)[:len(y)] if len(y)<=int(.7*SR) else y,(b+i*.5)*B,(.46 if i==0 else .34)*g,.35*(-1)**i)
+        if q in(0,2):mus.add(taiko(),b*B,(.42 if q==0 else .22)*g)
+        for i,p in((0,170),(.5,240),(.75,170)) if q in(1,3) else ((.5,240),):mus.add(kendang(p),(b+i)*B,.34*g,-.2)
+        for i in(0,.25,.5,.75):mus.add(kocok(.5 if i else .8),(b+i)*B,.26*g,.3)
+        if q==0:mus.add(bas(r,B*1.6),b*B,.42*g)
+    for r in range(b0,b1,16):
+        for q,n,l in [(4,'E5',.5),(4.5,'G5',.5),(5,'A5',1.6),(12,'C6',.5),(12.5,'A5',.5),(13,'G5',1.6)]:
+            if r+q+l<b1:mus.add(_suling(n,l*B),(r+q)*B,.36*g,-.1)
+MUSIK4={'savana':(savana,'kalimba, gendang jauh, suling','dokumenter satwa, alam, perjalanan'),'santai':(santai,'lofi pelan, hangat','ngobrol, tips, malam'),'dangdut':(dangdut,'kendang dan suling','warung, lucu, rakyat'),'keroncong':(keroncong,'petikan bersahutan dan suling','nostalgia, desa, tempo dulu'),'gamelan':(gamelan,'logam Jawa dan gong','tradisi, kerajaan, tenang'),'bossa':(bossa,'gitar nilon santai','kafe, kopi, pagi'),'reggae':(reggae,'pantai','liburan, santai, minuman'),'funk':(funk,'bas lincah','percaya diri, pamer hasil'),'rok':(rok,'gitar keras','semangat, adu, lomba'),'epik':(epik,'orkestra besar','perjuangan, film laga'),'tenang':(tenang,'mengambang, tanpa ketukan','haru, renungan, penjelasan'),'akustik':(akustik,'gitar, tepuk tangan, siulan','cerah, promosi ramah'),'jalanan':(jalanan,'bas besar, simbal rapat','anak muda, cepat'),'ayunan':(ayunan,'jazz lincah','kucing-kucingan, gaya lama'),'sirkus':(sirkus,'pawai badut','kacau, konyol'),'rebana':(rebana,'rebana dan suling','Ramadan, Lebaran, hajatan'),'kuis':(kuis,'detik jam berdetak','tebak-tebakan, hitung mundur')}
 MUSIK.update({k:v[0] for k,v in MUSIK4.items()})

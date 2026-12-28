@@ -15,7 +15,7 @@ musik: [['jalan','0','masalah'], ['tegang','masalah','solusi'], ['pesta','solusi
 
 Daftar lengkap per kelompok, dengan kegunaannya: `stok/DAFTAR.md`. Tambahan terbaru ada di `tools/bunyi.py` dan `tools/musik.py`.
 
-Rasa musik: `santai dangdut keroncong gamelan bossa reggae funk rok epik tenang akustik jalanan ayunan sirkus rebana kuis` (baru), dan yang lama: `jalan` (ceria angklung), `tegang`, `pesta`, `lesu` (sepi, lucu), `detektif`, `bursa` (berita), `seram` (horor lucu), `koto` (Jepang), `pabrik`, `misi` (agen rahasia), `rindu` (sinetron), `barak` (perang), `radio` (tua), `senar`, `gim` (8-bit), `mainan` (kayu, marimba).
+Rasa musik: `savana santai dangdut keroncong gamelan bossa reggae funk rok epik tenang akustik jalanan ayunan sirkus rebana kuis` (baru), dan yang lama: `jalan` (ceria angklung), `tegang`, `pesta`, `lesu` (sepi, lucu), `detektif`, `bursa` (berita), `seram` (horor lucu), `koto` (Jepang), `pabrik`, `misi` (agen rahasia), `rindu` (sinetron), `barak` (perang), `radio` (tua), `senar`, `gim` (8-bit), `mainan` (kayu, marimba).
 
 ## Aturan
 
