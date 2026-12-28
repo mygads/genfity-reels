@@ -1,0 +1,33 @@
+// DUNIA 11b bagian 2: alat peneliti satwa, papan kayu, meja ayam, tungku, jam, HP raksasa, keluarga hari Sabtu.
+import {S,THREE,tex,sin,cos,PI,lerp,Asap} from '/film/sinema.js';
+import {manusia} from '/film/manusia.js';import {B,Susun} from '/film/bahan.js';import {G,T,bidang,hp,HJ,INK} from '/film/benda.js';
+import {ayam,acak} from './dunia.js';
+const OR='#ef5a12',semuaB=[],reg=g=>{S.add(g);semuaB.push(g);g.visible=false;return g};
+// teropong
+export const teropong=(()=>{const k=new Susun();for(const s of[-1,1])k.pipa(B.plastik,.030,.036,.13,[s*.042,0,.05],[PI/2,0,0],{c:'#2f3a2c'}).pipa(B.kaca,.031,.031,.006,[s*.042,0,.118],[PI/2,0,0]).pipa(B.besi,.024,.024,.03,[s*.036,0,-.03],[PI/2,0,0],{c:'#15181a'});k.kotak(B.plastik,.05,.022,.06,[0,.004,.03],[0,0,0],{c:'#2f3a2c'});return reg(k.jadi())})();
+// buku lapangan, terbuka, halaman menghadap +z
+export const buku=(()=>{const k=new Susun();k.kotak(B.kertas,.60,.42,.018,[0,0,-.012],[0,0,0],{c:'#8a3b24'}).kotak(B.kertas,.57,.395,.014,[0,0,-.002],[0,0,0],{c:'#f7efda'});const g=k.jadi(),t=tex(1500,1040),m=bidang(.565,.39,new THREE.MeshStandardMaterial({map:t,roughness:.95}),[0,0,.0062]);g.add(m);g.gambar=(kk,f)=>{if(g.k!==kk){g.k=kk;t.redraw(x=>{x.fillStyle='#f7efda';x.fillRect(0,0,1500,1040);x.fillStyle='#d9c9a2';x.fillRect(742,0,16,1040);x.strokeStyle='#dccfae';x.lineWidth=3;for(let i=1;i<9;i++){x.beginPath();x.moveTo(40,i*118);x.lineTo(1460,i*118);x.stroke()}f(x)})}};return reg(g)})();
+export const bukuT=(()=>{const k=new Susun();k.kotak(B.kertas,.30,.014,.21,[0,.007,0],[0,0,0],{c:'#8a3b24'}).kotak(B.kertas,.285,.034,.20,[.004,.031,0],[0,0,0],{c:'#f3e8cc'}).kotak(B.kertas,.30,.014,.21,[0,.055,0],[0,0,0],{c:'#8a3b24'});return reg(k.jadi())})();
+export const pensil=(()=>{const k=new Susun();k.pipa(B.kayuHalus,.007,.007,.17,[0,.10,0],[0,0,0],{c:'#f2b01e'}).pipa(B.kayuHalus,.007,.0005,.03,[0,.0,0],[PI,0,0],{c:'#e8c490'});return reg(k.jadi())})();
+// papan kayu bertiang; tulisannya diganti lewat .isi
+export const papan=Array.from({length:4},()=>{const k=new Susun();k.kotak(B.kayuTua,.08,2.9,.07,[0,-.15,-.04],[0,0,.0],{c:'#7a553a'}).kotak(B.kayu,.98,.62,.05,[0,1.42,0],[0,0,0],{c:'#c99a62'});const g=k.jadi(),t=tex(900,560),m=bidang(.94,.585,new THREE.MeshStandardMaterial({map:t,roughness:.9,transparent:true}),[0,1.42,.0275]);g.add(m);g.isi=(kk,f)=>{if(g.k!==kk){g.k=kk;t.redraw(x=>{x.clearRect(0,0,900,560);x.fillStyle='#fbf3df';x.beginPath();x.roundRect(14,14,872,532,40);x.fill();f(x)})}};return reg(g)});
+// meja panjang, 30 ayam dan 4 cadangan. Setempat: Mbak Rini di -z, penonton di +z
+export const mejaP=(()=>{const g=G(),k=new Susun();k.kotak(B.kayu,1.86,.06,1.36,[0,.84,.10]);for(const x of[-.82,.82])for(const z of[-.48,.68])k.kotak(B.kayuTua,.08,.82,.08,[x,.41,z]);k.kotak(B.logam,1.74,.018,.94,[0,.88,-.06]);for(const z of[-.53,.41])k.kotak(B.logam,1.74,.04,.018,[0,.895,z]);for(const x of[-.87,.87])k.kotak(B.logam,.018,.04,.94,[x,.895,-.06]);k.kotak(B.kayu,1.18,.02,.24,[0,.88,.61],[0,0,0],{c:'#ef7a3a'});g.add(k.jadi());
+ g.a=Array.from({length:34},(_,i)=>{const m=new THREE.Mesh(ayam[0].geometry,B.makanan);m.castShadow=m.receiveShadow=true;const c=i%6,r=Math.floor(i/6),e=i>=30;m.dasar=e?[-.40+(i-30)*.27,.945,.61]:[-.70+c*.28,.945,-.42+r*.18];m.rotation.y=.4*(acak(i,95)-.5);m.scale.setScalar(1.12);g.add(m);return m});
+ g.susun=f=>g.a.forEach((m,i)=>{const q=f(i);m.visible=q>=0;m.position.set(m.dasar[0],m.dasar[1]+max0(q),m.dasar[2])});return reg(g)})();
+function max0(v){return Math.max(0,v)}
+// tungku dan wajan
+export const tungku=(()=>{const g=G(),k=new Susun();k.putar(B.tembok,[[0,0],[.36,0],[.38,.10],[.35,.62],[.30,.66],[.24,.60],[.24,.2],[0,.2]],[0,0,0],[0,0,0],{c:'#b5684a'}).putar(B.besi,[[0,0],[.16,.02],[.30,.09],[.40,.20],[.41,.20],[.31,.075],[.17,0],[0,-.02]],[0,.62,0],[0,0,0],{c:'#2b2d30'});g.add(k.jadi());for(let i=0;i<7;i++){const m=new THREE.Mesh(ayam[0].geometry,B.makanan);m.position.set(.17*cos(i*.9)*(i?1:0),.70+.01*(i%2),.17*sin(i*.9)*(i?1:0));m.rotation.y=i;m.scale.setScalar(1.05);m.castShadow=true;g.add(m)}return reg(g)})();
+export const uapT=new Asap(14,'#fff6e6');
+// jam bertiang
+export const jamT=(()=>{const g=G(),k=new Susun();k.kotak(B.kayuTua,.09,1.75,.08,[0,.80,-.06],[0,0,0],{c:'#7a553a'}).pipa(B.kayu,.40,.40,.07,[0,1.75,0],[PI/2,0,0],{c:'#8a5a38'});g.add(k.jadi());const t=tex(700,700);t.redraw(x=>{x.fillStyle='#fffaf0';x.fillRect(0,0,700,700);for(let i=1;i<=12;i++){const a=i/12*PI*2;T(x,String(i),350+268*sin(a),350-268*cos(a),i%3?64:92,i===12?OR:INK)}});const m=new THREE.Mesh(new THREE.CircleGeometry(.365,48),new THREE.MeshStandardMaterial({map:t,roughness:.6}));m.position.set(0,1.75,.037);g.add(m);
+ const jr=(p,w,c,z)=>{const q=G(),b=new THREE.Mesh(new THREE.BoxGeometry(w,p,.008),new THREE.MeshStandardMaterial({color:c}));b.position.y=p*.42;q.add(b);q.position.set(0,1.75,z);g.add(q);return q},a=jr(.19,.030,INK,.046),b=jr(.29,.020,OR,.056);g.jam=h=>{a.rotation.z=-h/12*PI*2;b.rotation.z=-(h%1)*PI*2};return reg(g)})();
+// meja pincang
+export const pincang=(()=>{const g=G(),k=new Susun();k.kotak(B.kayu,1.3,.06,.8,[0,.72,0]);for(const x of[-.56,.56])for(const z of[-.32,.32]){const s=x>0&&z>0?.062:0;k.kotak(B.kayuTua,.085,.70-s,.085,[x,.35+s/2,z],[0,0,0],{c:'#8a6446'})}k.kotak(B.kayuTua,1.1,.07,.04,[0,.64,.32]);g.add(k.jadi());return reg(g)})();
+export const hpR=hp();hpR.visible=false;semuaB.push(hpR);
+export const piringM=(()=>{const g=G(),k=new Susun();k.putar(B.keramik,[[0,0],[.08,0],[.16,.028],[.158,.034],[.08,.012],[0,.012]],[0,0,0],[0,0,0],{c:'#f7f2e8'});g.add(k.jadi());for(let i=0;i<3;i++){const m=new THREE.Mesh(ayam[0].geometry,B.makanan);m.position.set(-.045+i*.045,.045+.018*(i===1),.02*(i-1));m.rotation.y=.5+i*1.1;m.scale.setScalar(.95);m.castShadow=true;g.add(m)}return reg(g)})();
+export const balon=(()=>{const g=G(),m=new THREE.Mesh(new THREE.SphereGeometry(.17,28,20),new THREE.MeshPhysicalMaterial({color:'#e8433a',roughness:.2,clearcoat:1}));m.scale.y=1.18;m.castShadow=true;const l=new THREE.Mesh(new THREE.CylinderGeometry(.002,.002,.62,5),new THREE.MeshStandardMaterial({color:'#fff'}));l.position.y=-.50;g.add(m,l);return reg(g)})();
+export const ayah=manusia({seed:31,kulit:'#b87d50',baju:'#2f8f83',celana:'#c9b48a',gaya:'pendek',kumis:1,gemuk:1.14,sepatu:'#efe9dc'}),ibu=manusia({seed:33,kulit:'#d39c70',baju:'#e58aa0',celana:'#6a7fa8',gaya:'jilbab',jilbab:'#f3d9b0',tinggi:.94}),anak=manusia({seed:35,kulit:'#cf9a6c',baju:'#f2c14e',garis:'#e8433a',celana:'#3a7bd5',gaya:'pendek',sepatu:'#e8433a',kepala:1.12,mataBesar:1.2});
+export const keluarga=[ayah,ibu,anak];keluarga.forEach(p=>S.add(p.root));
+export const sembunyi2=()=>{semuaB.forEach(g=>{g.visible=false});keluarga.forEach(p=>p.root.visible=false);uapT.mati()};
+sembunyi2();

@@ -1,7 +1,9 @@
 // REEL 11b: dokumenter satwa di savana. Bahasa kamera: lensa panjang dari jauh, mengintip lewat rumput, menggeser pelan mengikuti kawanan, dan drone tegak dari atas. Tidak pernah miring atau berputar.
 import {S,THREE,cam,D,X,W,H,PI,sin,cos,at,wd,end,cue,putar,clamp,lerp,prog,out,INK,OR,kartu,tulis,muncul,kitar} from '/film/sinema.js';
 import {F,sh,jd,judul,pop,jatuh,ukurT} from '/film/bantu.js';import {MR,HJ} from '/film/benda.js';import {MUL,DUDUK} from '/film/manusia.js';import {mj} from '/film/anim.js';
-import {OX,WX,acak,intip,kO,kW,pintu,jauh,ayam,mangkok,batang,debu,jln,matahari,bersih,layarDi,terserah,ngikut,sari,nisa,dedi,lala,hendra,putri,magang,rini,heroes,hpN,rumput,rumputA} from './dunia.js';
+import {OX,WX,acak,intip,kO,kW,pintu,jauh,ayam,mangkok,batang,debu,jln,matahari,bersih as bersih1,layarDi,terserah,ngikut,sari,nisa,dedi,lala,hendra,putri,magang,rini,heroes,hpN,rumput,rumputA,jerapah} from './dunia.js';
+import {sembunyi2} from './dunia2.js';import {mulai2,atas2,T2} from './bagian2.js';
+const bersih=t=>{jerapah[0].position.set(-3.5,0,-13);bersih1(t);sembunyi2()};
 const {abs,max,min,exp,floor}=Math,w=wd,u01=(t,a,b)=>mj(prog(t,a,b)),deg=PI/180;
 export const AKHIR=at('kenapa')-.12;
 const tKw=w('hook','kawanan'),tKl=w('hook','keluar'),tAl=at('alam')-.12,tPi=w('alam','pindah'),tDr=w('alam','dari')-.14,tAc=w('alam','ber'),tMn=w('alam','menuju'),tWr=w('alam','warung');
@@ -88,12 +90,13 @@ sh(tDi,AKHIR,t=>{bersih(t);matahari(XK,.4,6);batang.visible=mangkok.visible=true
  const My=lerp(.80,.76,tw),Mz=.40;mangkok.position.set(XK,My,Mz);mangkok.rotation.set(.36*tw,0,.05*sin(t*3)*(1-tw));mangkok.scale.setScalar(1.25);mangkok.kuah.rotation.x=-PI/2;
  magang.set({x:XK,z:0,ry:0,...DUDUK,bob:-.36,lean:.12,ke:sd?[XK+.6,1.4,9]:[XK,.62,.55],mulut:t<tKu-.3?MUL.senyum:sd?MUL.sedih:MUL.o,mata:sd?1.12:1.05,alis:sd?.95:.4,miring:sd?.8:0,hz:sd?.10:0,keL:[XK-.15,My+.02,Mz-.02],keR:[XK+.15,My+.02,Mz-.02],ikL:1,ikR:1,tanganL:'pegang',tanganR:'pegang'},t);
  [[sari,-1.5,-3.2],[hendra,1.35,-3.6],[dedi,.35,-4.4]].forEach(([p,x,z],i)=>p.set({x:XK+x,z,ry:.9-i*.8,mulut:MUL.tawa,omong:.5,ke:[XK+x*.2,1.5,z+.5],keR:[XK+x+.18,1.36+.06*sin(t*5+i),z+.30],ikR:1,tanganR:'jepit'},t))},K10);
+mulai2({TL,KT,EK,FM,kawanan,debuDi,bersih});
 // ================= tulisan
 jd('AWAS, KAWANAN LAPAR!',.02,tKl-.1,{w:OR,z:70,r:-.02,y:545});
 const jenis=(t,a,b,n,lt,x=W/2,y=352)=>muncul(t,x,y,a,b,()=>{const u=max(ukurT(n,84),ukurT(lt,40)*1)+120;kartu(-u/2,-98,u,196,30);X.fillStyle=OR;X.beginPath();X.roundRect(-u/2+24,-62,12,124,6);X.fill();tulis(n,14,-22,84,INK,{al:'center'});tulis(lt,14,50,40,'#7a6a4a',{al:'center',w:500})});
 const vK=new THREE.Vector3(),garis=(t,a,b,p,q,c='#fff')=>{const e=out(prog(t,a,a+.28))*(1-prog(t,b-.12,b));if(e<=0)return;X.save();X.globalAlpha=min(1,e*1.4);X.strokeStyle=c;X.lineWidth=6;X.lineCap='round';X.shadowColor='rgba(20,16,8,.45)';X.shadowBlur=12;X.beginPath();X.moveTo(...q);X.lineTo(lerp(q[0],p[0],e),lerp(q[1],p[1],e));X.stroke();X.restore()};
 const lingkar=(t,a,b,p,r,c=OR)=>{const e=out(prog(t,a,a+.32));if(e<=0||t>b)return;X.save();X.globalAlpha=1-prog(t,b-.12,b);X.strokeStyle=c;X.lineWidth=9;X.lineCap='round';X.shadowColor='rgba(20,16,8,.4)';X.shadowBlur=10;X.beginPath();X.ellipse(p[0],p[1],r,r*1.12,-.1,-PI/2,-PI/2+e*6.4);X.stroke();X.restore()};
-const atas=t=>{judul(t);
+const atas=t=>{judul(t);atas2(t,jenis);
  muncul(t,W/2,352,tAl+.62,tDr-.05,()=>{kartu(-400,-98,800,196,30);tulis('MIGRASI HARIAN',0,-30,46,'#c4553a',{al:'center',ls:8});tulis('Jam 12.00 siang',0,40,76,INK,{al:'center'})});
  // jalur migrasi di gambar drone
  if(t>tDr&&t<tTd){const e=prog(t,tMn-.35,tWr+.25);X.save();X.strokeStyle='#fff';X.lineWidth=9;X.lineCap='round';X.setLineDash([4,26]);X.shadowColor='rgba(40,25,5,.6)';X.shadowBlur=10;X.beginPath();for(let i=0;i<=60;i++){const u=i/60;if(u>e)break;const x=lerp(OX+2.2,WX-2.6,u),q=layarDi([x,.1,jalurZ(x)-2.1]);i?X.lineTo(...q):X.moveTo(...q)}X.stroke();X.restore();
@@ -106,7 +109,7 @@ const atas=t=>{judul(t);
  muncul(t,W/2,520,tDb-.05,tYd-.02,()=>{const n=clamp(floor((t-TA(0))/.058)+1,1,12);kartu(-390,-92,780,184,30);tulis('Ayam',-335,4,70,INK);tulis(n+' potong',335,4,82,OR,{al:'right'})});
  muncul(t,W/2,352,tTg-.06,tMg-.02,()=>{X.fillStyle=MR;X.beginPath();X.roundRect(-330,-92,660,184,30);X.fill();tulis('Yang datang',-285,4,54,'#fff');tulis('30',285,4,128,'#fff',{al:'right'})});
  jenis(t,tAm-.08,tDi-.02,'Anak magang','Telatus selalus');
- muncul(t,W/2,352,tKu-.02,AKHIR+.3,()=>{kartu(-330,-98,660,196,30);tulis('Ayam: 0',0,-32,62,MR,{al:'center'});tulis('Kuah: banyak',0,44,58,INK,{al:'center'})})};
+ muncul(t,W/2,352,tKu-.02,AKHIR-.02,()=>{kartu(-330,-98,660,196,30);tulis('Ayam: 0',0,-32,62,MR,{al:'center'});tulis('Kuah: banyak',0,44,58,INK,{al:'center'})})};
 {const C=cue;C('angin',0,.5);C('geser3',.05,.4);C('kepakBurung',.3,.35);C('swish',.12,.3);C('pintu',aP,.5);C('wusPendek',aP+.05,.4);for(let i=0;i<9;i++)C('langkah3',aP+.35+i*.19,.4,(i%3-1)*.3);C('ramai',aP+.4,.25);
 C('wusPanjang',tAl-.05,.35);for(let i=0;i<12;i++)C('tapak8',tAl+.1+i*.27,.30,(i%3-1)*.4);C('taiko3',tPi-.05,.5);C('pop',tAl+.62,.4);
 C('wusDalam',tDr-.05,.55);C('kipas',tAc-.2,.45);C('pop',tAc-.12,.4);for(let i=0;i<6;i++)C('tick',tMn-.3+i*.14,.35);C('ding',tWr-.02,.5);
@@ -117,4 +120,4 @@ C('jepret',tWg+.02,.35);C('wajan3',tWg+.2,.2);C('wusPendek',tAy-.2,.35);for(let 
 C('taiko3',tYd+.05,.6);C('taiko3',tDt+.1,.6);C('kaget',tTg-.1,.7);C('hantam',tTg-.04,.5);for(let i=0;i<8;i++)C('tapak8',tYd+.1+i*.21,.4,(i%3-1)*.4);
 for(let i=0;i<8;i++)C('langkah3',tMg+.05+i*.14,.4,(i%2-.5)*.8);C('wusPanjang',tMg+.6,.35);C('jepret',tAm-.06,.4);for(let i=0;i<5;i++)C('langkah',tJl-.1+i*.42,.35);C('hela',tPl+.05,.7);
 C('sendok',tDi+.25,.4);C('plung',tKu-.15,.5);C('womp',tKu+.25,.5)}
-putar({c:{alam:tAl,drone:tDr,tanda:tTd,bingung:tMr,pimpin:tPm,warung:tWg,datang:tYd,magang:tMg,kuah:tDi},film:F,atas,bpm:100,kunci:/^(berisik|kawanan|lapar|pindah|ber-ac|warung|kartu|perutnya|terserah|ngikut|sendirian|dua|belas|tiga|puluh|magang|pelan|kuahnya)$/i,suasanaBunyi:[],musik:[['savana','0','tanda',.8],['tip','tanda','pimpin',['Am','F']],['savana','pimpin','magang'],['tip','magang','D',['Am','E']]]});
+putar({c:{alam:tAl,drone:tDr,tanda:tTd,bingung:tMr,pimpin:tPm,warung:tWg,datang:tYd,magang:tMg,kuah:tDi,...T2},film:F,atas,bpm:100,kunci:/^(berisik|kawanan|lapar|pindah|ber-ac|warung|kartu|perutnya|terserah|ngikut|sendirian|dua|belas|tiga|puluh|magang|pelan|kuahnya|ditebak|kaget|perasaan|sepi|dikit|peak|hour|forecasting|catat|seminggu|porsi|senin|sabtu|beda|cadangan|sebelum|lupa|ganjal|sendiri|jam|genfity|gratis|tagihan|siap|kebagian|order\.genfity\.com)$/i,suasanaBunyi:[],musik:[['savana','0','tanda',.8],['tip','tanda','pimpin',['Am','F']],['savana','pimpin','magang'],['tip','magang','istilah',['Am','E']],['savana','istilah','contoh'],['jalan','contoh','telat'],['tegang','telat','ganjal'],['tip','ganjal','laporan',['Am','F']],['akustik','laporan','besok'],['savana','besok','akhir'],['santai','akhir','cta'],['savana','cta','D']]});
